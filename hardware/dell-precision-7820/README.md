@@ -4,7 +4,7 @@ A Tesla P100 can have 16 GB of VRAM and still fail to start because the workstat
 
 This procedure changes two fields in an existing UEFI variable. It does **not** flash a modified BIOS image. A wrong variable, offset or value can stop the machine from POSTing. Recovery may require opening the case and clearing CMOS; a USB stick cannot help if firmware will not boot. These are observations from one machine, not a Dell-supported setting or a recipe for the 5820, 7920, or another BIOS release.
 
-For the rest of the workstation—CPUs, RDIMMs, the X520 NIC and fan control—see [build notes](BUILD-NOTES.md). If something fails, start with [read-only troubleshooting](TROUBLESHOOTING.md) before touching firmware.
+For the rest of the workstation—CPUs, RDIMMs, the X520 NIC and fan control—see [build notes](BUILD-NOTES.md) and the [cooling case study](FAN-CONTROL.md). If something fails, start with [read-only troubleshooting](TROUBLESHOOTING.md) before touching firmware.
 
 ## What was verified
 
