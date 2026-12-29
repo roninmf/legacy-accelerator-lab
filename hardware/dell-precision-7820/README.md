@@ -4,6 +4,8 @@ A Tesla P100 can have 16 GB of VRAM and still fail to start because the workstat
 
 This procedure changes two fields in an existing UEFI variable. It does **not** flash a modified BIOS image. A wrong variable, offset or value can stop the machine from POSTing. Recovery may require opening the case and clearing CMOS; a USB stick cannot help if firmware will not boot. These are observations from one machine, not a Dell-supported setting or a recipe for the 5820, 7920, or another BIOS release.
 
+For the rest of the workstation—CPUs, RDIMMs, the X520 NIC and fan control—see [build notes](BUILD-NOTES.md). If something fails, start with [read-only troubleshooting](TROUBLESHOOTING.md) before touching firmware.
+
 ## What was verified
 
 The tested firmware was Dell BIOS **2.52.1** in UEFI boot mode. The original PCIe resource allocation could not place the P100's large BAR1. The observed variable was `SocketCommonRcConfig-4402ca38-808f-4279-bcec-5baf8d59092f`: 118 bytes in Linux efivarfs, consisting of four attribute bytes (`07 00 00 00`) and 114 data bytes. Offsets below are into the **data**, not the efivarfs file. The [Linux efivarfs documentation](https://docs.kernel.org/filesystems/efivarfs.html) explains that four-byte header.

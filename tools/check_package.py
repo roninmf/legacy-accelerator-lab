@@ -11,6 +11,7 @@ required = (
     "docs/reproduce.md", "docs/research.md", "docs/publication-policy.md",
     "patches/rms-norm-launch-bounds.patch", ".github/workflows/validate.yml",
     "hardware/dell-precision-7820/README.md", "hardware/dell-precision-7820/PROVENANCE.md",
+    "hardware/dell-precision-7820/BUILD-NOTES.md", "hardware/dell-precision-7820/TROUBLESHOOTING.md",
     "hardware/dell-precision-7820/read-mmio.nsh", "hardware/dell-precision-7820/write-mmio.nsh",
     "hardware/dell-precision-7820/restore-mmio.nsh", "hardware/dell-precision-7820/inspect-efivar.py",
 )
