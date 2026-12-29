@@ -1,6 +1,6 @@
 # Legacy Accelerator Lab
 
-Older accelerators can still do useful work when software accounts for their architecture. RoninMF keeps the build notes, measurements and failed attempts here so other people with a P100 can check the work. Atlas benefited from the first experiment, but this repository needs none of its infrastructure.
+Older accelerators can still do useful work when software accounts for their architecture. RoninMF keeps the build notes, measurements and failed attempts here so other people with a P100 can check the work. My proprietary software benefited from the first experiment, but this repository needs none of its infrastructure.
 
 The first case is Tesla P100 (sm_60) on a pinned llama.cpp commit. A fused RMS normalization kernel asked for 73,728 registers in a block that could use 65,536. We independently tested a one-line launch-bounds correction on two P100s. [PR #34667](https://github.com/ggml-org/llama.cpp/pull/34667) merged the same kind of fix upstream first, so use upstream on current source. Our patch is here for reproducing the older build, alongside [credit and license details](docs/attribution.md).
 
