@@ -5,8 +5,8 @@ The P100 BAR fix is only one part of making an older workstation useful. This pa
 | Component | Observed configuration | Evidence and limit |
 | --- | --- | --- |
 | Platform | Precision 7820 Tower, BIOS 2.52.1, UEFI boot | September 2026 firmware run; BIOS and BAR result rechecked December 22, 2026. |
-| Processors | Two Xeon Gold 6240 | September inventory and owner confirmation November 1, 2026. Intel specifies 18 cores per CPU and DDR4-2933 capability; actual memory speed was not captured for this public guide. |
-| Memory | 128 GB ECC RDIMM | Owner confirmation November 1, 2026. Module count, rank, vendor, channel balance and current error history are not verified here. |
+| Processors | Two Xeon Gold 6240 | September inventory and owner confirmation November 1, 2026. Intel specifies 18 cores per CPU and DDR4-2933 capability; the owner reports the installed memory running at 2666 MHz. |
+| Memory | 196 GB at 2666 MHz | Owner correction December 29, 2026, superseding the November 2026 128 GB record. Current DIMM type, module count, rank, vendor, channel balance and ECC error history are not independently verified here. |
 | Network | Dual-port Intel X520-family 10 GbE adapter, PCI ID `8086:154d` on both functions | September PCI inventory. Current installation, transceivers, negotiated speed and throughput need a fresh check. |
 | Compute | Two Tesla P100 PCIe 16 GB cards | Both inventoried October 2026; 16 GiB BAR1 on each confirmed read-only December 22. See [the BAR guide](README.md). |
 | GPU cooling | Directed fans on an Aqua Computer controller with Linux temperature-based control and a separate cooling guard | Owner confirmation November 2026; dual-fan idle telemetry captured October 12. Exact current wiring, fan ports and curve must be checked locally. |
@@ -16,7 +16,7 @@ Dell's [7820 specification sheet](https://www.delltechnologies.com/asset/en-us/p
 
 ## CPUs and RAM: check what you actually have
 
-Two identical processors and balanced RDIMMs make a sensible starting point, but the machine's firmware and OS decide the usable speed and NUMA layout. Do not infer installed memory speed from a DIMM label or CPU maximum. The October GPU inventory placed both P100s on the same NUMA node; that is a dated measurement, and slot changes can alter locality. A second GPU job still competes for power, airflow and memory bandwidth.
+Two identical processors and balanced RDIMMs make a sensible starting point, but the machine's firmware and OS decide the usable speed and NUMA layout. The reported 2666 MHz is the operating speed of this build, below the processor’s published maximum; it is not a limit for every 7820. Do not infer installed memory speed from a DIMM label or CPU maximum. The October GPU inventory placed both P100s on the same NUMA node; that is a dated measurement, and slot changes can alter locality. A second GPU job still competes for power, airflow and memory bandwidth.
 
 ```sh
 lscpu | grep -E 'Model name:|Socket\(s\):|Core\(s\) per socket:|Thread\(s\) per core:|NUMA node\(s\):'
